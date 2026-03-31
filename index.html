@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monty Mhango — Q1 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00C9B1;
+    --teal-dim: rgba(0,201,177,0.15);
+    --teal-glow: rgba(0,201,177,0.35);
+    --amber: #F4A261;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E44;
+    --navy-light: #243D58;
+    --cream: #F5F0E8;
+    --muted: #6B8FA8;
+    --white: #FFFFFF;
+    --card-bg: rgba(26,46,68,0.6);
+    --card-border: rgba(0,201,177,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── CANVAS ── */
+  #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .page { position: relative; z-index: 2; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 8vw;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.5s;
+  }
+
+  .hero-name span { color: var(--teal); font-style: italic; }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.5;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+
+  .hero-stat { text-align: left; }
+  .hero-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat .lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.5s;
+  }
+  .scroll-hint span {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+    animation: scrollPulse 2s ease-in-out infinite 2s;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 100px 8vw;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    margin-bottom: 60px;
+    color: var(--white);
+  }
+
+  .section-title em { color: var(--teal); font-style: italic; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--card-border), transparent);
+    margin: 0 8vw;
+    width: calc(100% - 16vw);
+  }
+
+  /* ── PROJECT CARDS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 36px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--teal), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,201,177,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,201,177,0.1);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card.active {
+    border-color: var(--teal);
+    box-shadow: 0 0 40px rgba(0,201,177,0.15);
+  }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(0,201,177,0.3);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .card-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .card-metrics {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .metric { flex: 1; }
+  .metric .val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--teal);
+    display: block;
+    line-height: 1;
+  }
+  .metric .key {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .card-expand {
+    margin-top: 20px;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-expand.open { max-height: 600px; }
+
+  .expand-list {
+    list-style: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .expand-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .expand-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .card-cta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-top: 20px;
+    transition: gap 0.2s;
+  }
+
+  .project-card:hover .card-cta { gap: 10px; }
+
+  .cta-arrow {
+    width: 16px; height: 16px;
+    transition: transform 0.2s;
+  }
+  .project-card.active .cta-arrow { transform: rotate(90deg); }
+
+  /* ── MAGIC MOMENT ── */
+  .magic-section { padding: 100px 8vw; }
+
+  .magic-card {
+    background: linear-gradient(135deg, rgba(0,201,177,0.08) 0%, rgba(26,46,68,0.6) 100%);
+    border: 1px solid rgba(0,201,177,0.3);
+    border-radius: 24px;
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .magic-card::after {
+    content: '✦';
+    position: absolute;
+    right: 56px;
+    top: 40px;
+    font-size: 80px;
+    color: rgba(0,201,177,0.08);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .magic-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .magic-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    color: var(--white);
+    line-height: 1.3;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .magic-attr {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .magic-right {}
+
+  .magic-right .magic-eyebrow { margin-bottom: 20px; }
+
+  .magic-story {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 32px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+  .tl-dot {
+    position: absolute;
+    left: -36px;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 12px var(--teal-glow);
+  }
+
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .tl-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .skill-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+
+  .skill-pill:hover {
+    border-color: rgba(0,201,177,0.5);
+    background: rgba(0,201,177,0.08);
+    transform: translateY(-2px);
+  }
+
+  .skill-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .skill-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── LEARNINGS ── */
+  .learnings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+
+  .learning-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .learning-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--amber);
+  }
+
+  .learning-card:hover { transform: translateY(-4px); border-color: rgba(244,162,97,0.3); }
+
+  .learning-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: rgba(244,162,97,0.15);
+    position: absolute;
+    top: 16px; right: 20px;
+    line-height: 1;
+  }
+
+  .learning-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--amber);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .learning-body {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 80px 8vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--white);
+  }
+  .footer-name span { color: var(--teal); font-style: italic; }
+
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.23,1,0.32,1), transform 0.8s cubic-bezier(0.23,1,0.32,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── COUNTER ── */
+  .counting { display: inline-block; }
+
+  @media (max-width: 768px) {
+    .magic-card { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-note { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="page">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-eyebrow">Q1 2026 · Work Showcase</div>
+    <h1 class="hero-name">Monty<br><span>Mhango</span></h1>
+    <p class="hero-sub">Three months of building, shipping, and learning across two live projects and one growing org.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num counting" data-target="2">0</span>
+        <span class="lbl">Major Projects</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num counting" data-target="87">0</span>
+        <span class="lbl">Automation Credits</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num counting" data-target="15">0</span>
+        <span class="lbl">Users Trained</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num counting" data-target="4">0</span>
+        <span class="lbl">Systems Integrated</span>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ PROJECTS ═══ -->
+  <section class="reveal">
+    <div class="section-label">01 — Work</div>
+    <h2 class="section-title">What I <em>shipped</em></h2>
+
+    <div class="projects-grid">
+
+      <!-- Salesforce Card -->
+      <div class="project-card" onclick="toggleCard(this)">
+        <div class="card-tag"><div class="card-dot"></div>Live in Production</div>
+        <h3 class="card-title">Salesforce CRM Rollout</h3>
+        <p class="card-desc">End-to-end CRM implementation for Umuzi's Business Development team — from field audits and integrations through to user training and permission architecture.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <span class="val">19→1</span>
+            <span class="key">Fields Resolved</span>
+          </div>
+          <div class="metric">
+            <span class="val">87</span>
+            <span class="key">Make Credits Used</span>
+          </div>
+          <div class="metric">
+            <span class="val">3</span>
+            <span class="key">BD Personas Built</span>
+          </div>
+        </div>
+        <div class="card-expand">
+          <ul class="expand-list">
+            <li>Full field audit across the Account object — narrowed 19 suspected gaps to 1 (bank_branch_code)</li>
+            <li>Built live Webflow → Salesforce automation via Make.com, processing form submissions with zero manual entry</li>
+            <li>Validated all picklist values across Accounts, Leads & Opportunities objects against Arcsen reference data</li>
+            <li>Configured Permission Sets & Groups for 3 BD personas; verified UAT vs Production parity</li>
+            <li>Set up Trail Tracker in Production + created a 2-week Trailhead onboarding plan for 15+ staff</li>
+            <li>Ran office hours sessions and monitored Trailhead badge completion via daily sync</li>
+          </ul>
+        </div>
+        <div class="card-cta">
+          <span>Show details</span>
+          <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 3L8 13M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- TaxTim Card -->
+      <div class="project-card" onclick="toggleCard(this)">
+        <div class="card-tag"><div class="card-dot" style="background:var(--amber)"></div>Tech Lead</div>
+        <h3 class="card-title">TaxTim Crypto Tax Calculator</h3>
+        <p class="card-desc">Led development of a FIFO crypto tax calculator for TaxTim — helping South Africans calculate and declare crypto gains to SARS. Best submission goes live on their site for 3M+ users.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <span class="val" style="color:var(--amber)">3M+</span>
+            <span class="key">Potential Users</span>
+          </div>
+          <div class="metric">
+            <span class="val" style="color:var(--amber)">3</span>
+            <span class="key">Tx Types</span>
+          </div>
+          <div class="metric">
+            <span class="val" style="color:var(--amber)">FIFO</span>
+            <span class="key">SARS Method</span>
+          </div>
+        </div>
+        <div class="card-expand">
+          <ul class="expand-list">
+            <li>Multi-balance FIFO engine handling BUY, SELL & TRADE transactions per SARS rules</li>
+            <li>Capital Gain/Loss and Base Cost reporting per coin, broken down per SA tax year (March–February)</li>
+            <li>React frontend with expandable transaction rows and "Expand All" calculations view</li>
+            <li>Symfony PHP OOP backend — paste tab-separated data from Excel, get full tax breakdown</li>
+            <li>Handles stablecoins (USDT) and any arbitrary crypto ticker without hard-coding</li>
+          </ul>
+        </div>
+        <div class="card-cta">
+          <span>Show details</span>
+          <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 3L8 13M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Support / Hesk Card -->
+      <div class="project-card" onclick="toggleCard(this)">
+        <div class="card-tag"><div class="card-dot" style="background:#9B8AFF; animation-delay:0.5s"></div>Ongoing</div>
+        <h3 class="card-title">Level 0 Support & Testing</h3>
+        <p class="card-desc">Rotated on Hesk support tickets, reproduced and escalated issues, and co-led UAT testing of new Retool learner upload apps across browsers and devices.</p>
+        <div class="card-metrics">
+          <div class="metric">
+            <span class="val" style="color:#9B8AFF">UAT</span>
+            <span class="key">Testing Lead</span>
+          </div>
+          <div class="metric">
+            <span class="val" style="color:#9B8AFF">2</span>
+            <span class="key">Apps Tested</span>
+          </div>
+        </div>
+        <div class="card-expand">
+          <ul class="expand-list">
+            <li>Worked the Hesk support inbox — investigated, reproduced, resolved or escalated tickets</li>
+            <li>Co-led testing of the Learner Media Uploads Retool app across desktop, mobile, and multiple browsers</li>
+            <li>Built a structured test pack and bug report spreadsheet for the engineering team</li>
+            <li>Tested PDF uploads at various file sizes up to the 50MB system limit</li>
+          </ul>
+        </div>
+        <div class="card-cta">
+          <span>Show details</span>
+          <svg class="cta-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 3L8 13M4 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ MAGIC MOMENT ═══ -->
+  <section class="magic-section reveal">
+    <div class="section-label">02 — Magic Moment</div>
+    <div class="magic-card">
+      <div class="magic-left">
+        <div class="magic-eyebrow">From the team</div>
+        <blockquote class="magic-quote">"Nice, that was fast!"</blockquote>
+        <div class="magic-attr">— Sara Brakeman, after the Webflow integration went live</div>
+      </div>
+      <div class="magic-right">
+        <div class="magic-eyebrow">The moment that made it click</div>
+        <p class="magic-story">The first time a Webflow form submission landed automatically in Salesforce — no manual data entry, no copying, just the record appearing exactly where it should be.</p>
+        <p class="magic-story">That was the moment the whole Make.com + Webflow + Salesforce pipeline stopped being abstract and became real. 87 credits later, it's still running.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ TIMELINE ═══ -->
+  <section class="reveal">
+    <div class="section-label">03 — Timeline</div>
+    <h2 class="section-title">How Q1 <em>unfolded</em></h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px;" id="timeline-wrap">
+      <div class="timeline" id="timeline-left"></div>
+      <div class="timeline" id="timeline-right"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ LEARNINGS ═══ -->
+  <section class="reveal">
+    <div class="section-label">04 — Growth</div>
+    <h2 class="section-title">What I <em>learned</em></h2>
+    <div class="learnings-grid">
+      <div class="learning-card">
+        <div class="learning-num">1</div>
+        <div class="learning-title">One missing column can bias your entire audit</div>
+        <div class="learning-body">An early field count reported 19 missing fields — it was actually 1. Taught me to cross-check every axis before reporting numbers.</div>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">2</div>
+        <div class="learning-title">No-code automation is genuinely powerful</div>
+        <div class="learning-body">Make.com + Webflow + Salesforce delivered a live data pipeline in days, not weeks. Low-code tools deserve real respect.</div>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">3</div>
+        <div class="learning-title">FIFO sounds simple — it's not</div>
+        <div class="learning-body">Multi-currency crypto tax calculations have significant edge cases. Research the full algorithm before writing a single line.</div>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">4</div>
+        <div class="learning-title">Know when to pause vs when to push</div>
+        <div class="learning-body">Learned to check if a partner (Arcsen) was mid-deployment before making configuration changes that could conflict with theirs.</div>
+      </div>
+      <div class="learning-card">
+        <div class="learning-num">5</div>
+        <div class="learning-title">Permissions are architecture, not admin</div>
+        <div class="learning-body">Salesforce Permission Sets aren't a checkbox task — they encode how your org thinks about who sees what. Design before you configure.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SKILLS ═══ -->
+  <section class="reveal">
+    <div class="section-label">05 — Stack</div>
+    <h2 class="section-title">Tools & <em>skills</em></h2>
+    <div class="skills-grid" id="skills-grid"></div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-name">Monty <span>Mhango</span></div>
+    <div class="footer-note">Q1 2026 · Jan — Mar<br>Umuzi · Johannesburg</div>
+  </footer>
+
+</div>
+
+<script>
+// ── PARTICLES ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function initPts() {
+  pts = [];
+  const n = Math.floor((W * H) / 18000);
+  for (let i = 0; i < n; i++) {
+    pts.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 1.5 + 0.3,
+      a: Math.random()
+    });
+  }
+}
+
+function drawPts() {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,201,177,${p.a * 0.4})`;
+    ctx.fill();
+    for (let j = i + 1; j < pts.length; j++) {
+      const q = pts[j];
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(0,201,177,${(1 - dist/120) * 0.12})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawPts);
+}
+
+resize(); initPts(); drawPts();
+window.addEventListener('resize', () => { resize(); initPts(); });
+
+// ── COUNTERS ──
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1800;
+  const start = performance.now();
+  function update(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(ease * target);
+    if (t < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// ── SCROLL REVEAL + COUNTER TRIGGER ──
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.counting').forEach(animateCounter);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .tl-item').forEach(el => io.observe(el));
+
+// Also trigger counters in hero on load
+setTimeout(() => {
+  document.querySelectorAll('.hero .counting').forEach(animateCounter);
+}, 1200);
+
+// ── CARD TOGGLE ──
+function toggleCard(card) {
+  const expand = card.querySelector('.card-expand');
+  const cta = card.querySelector('.card-cta span');
+  const isOpen = expand.classList.contains('open');
+  document.querySelectorAll('.card-expand.open').forEach(e => {
+    e.classList.remove('open');
+    e.closest('.project-card').classList.remove('active');
+    e.closest('.project-card').querySelector('.card-cta span').textContent = 'Show details';
+  });
+  if (!isOpen) {
+    expand.classList.add('open');
+    card.classList.add('active');
+    cta.textContent = 'Hide details';
+  }
+}
+
+// ── TIMELINE ──
+const events = [
+  { date: 'Jan 2026', title: 'First task: Salesforce field audit', body: 'Dove into the Account object, checking 19+ fields for presence and mapping status.' },
+  { date: 'Jan 2026', title: 'Hesk support rotation starts', body: 'Began handling Level 0 support tickets alongside Salesforce work.' },
+  { date: 'Early Feb', title: 'Webflow integration goes live', body: 'Make.com automation built — Webflow form submissions now flow directly into Salesforce.' },
+  { date: 'Feb 2026', title: 'TaxTim project kicks off', body: 'Took on tech lead role for the crypto tax calculator build with TaxTim.' },
+  { date: 'Feb 2026', title: 'Learner Media Uploads UAT', body: 'Co-led cross-browser, cross-device testing of new Retool upload app.' },
+  { date: 'Feb 2026', title: 'Permission sets configured', body: 'Built and tested Permission Set Groups for all 3 BD personas in UAT sandbox.' },
+  { date: 'Mar 2026', title: 'Trail Tracker deployed to Production', body: 'Configured daily badge syncs; built custom Trailhead trail mixes for onboarding.' },
+  { date: 'Mar 2026', title: 'Staff training rollout begins', body: 'Ran office hours sessions; tracked Trailhead progress for 15+ Umuzi staff.' },
+  { date: 'Mar 2026', title: 'Crypto calculator submitted', body: 'Submitted the TaxTim FIFO calculator — eligible for live placement on the TaxTim site.' },
+];
+
+const left = document.getElementById('timeline-left');
+const right = document.getElementById('timeline-right');
+
+events.forEach((ev, i) => {
+  const item = document.createElement('div');
+  item.className = 'tl-item';
+  item.style.transitionDelay = `${(i % 5) * 0.1}s`;
+  item.innerHTML = `
+    <div class="tl-dot"></div>
+    <div class="tl-date">${ev.date}</div>
+    <div class="tl-title">${ev.title}</div>
+    <div class="tl-body">${ev.body}</div>
+  `;
+  (i % 2 === 0 ? left : right).appendChild(item);
+  io.observe(item);
+});
+
+// ── SKILLS ──
+const skills = [
+  { name: 'Salesforce', cat: 'CRM' },
+  { name: 'Make.com', cat: 'Automation' },
+  { name: 'Webflow', cat: 'Integration' },
+  { name: 'Trail Tracker', cat: 'SF AppExchange' },
+  { name: 'React.js', cat: 'Frontend' },
+  { name: 'Symfony PHP', cat: 'Backend' },
+  { name: 'FIFO Algorithm', cat: 'Tax Logic' },
+  { name: 'Permission Sets', cat: 'SF Security' },
+  { name: 'Retool', cat: 'Testing' },
+  { name: 'Google Sheets', cat: 'Documentation' },
+  { name: 'Hesk', cat: 'Support' },
+  { name: 'Trailhead', cat: 'Training' },
+];
+
+const grid = document.getElementById('skills-grid');
+skills.forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'skill-pill';
+  el.style.animationDelay = `${i * 0.05}s`;
+  el.innerHTML = `<div class="skill-name">${s.name}</div><div class="skill-cat">${s.cat}</div>`;
+  grid.appendChild(el);
+});
+
+// ── OBSERVE NEW REVEALS ──
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
